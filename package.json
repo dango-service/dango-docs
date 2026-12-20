@@ -1,0 +1,18 @@
+{
+  "name": "starlight",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

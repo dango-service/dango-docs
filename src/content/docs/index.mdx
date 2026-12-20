@@ -1,0 +1,160 @@
+---
+title: Dango & Kodango
+description: Self-hosted media sync daemon and KOReader companion for video, anime, manga, and novels.
+template: splash
+hero:
+  tagline: One self-hosted sync engine for Plex, Jellyfin, Silo, and KOReader — backed by AniList, MyAnimeList, Trakt, and Simkl with confirmed writes and full Undo.
+  actions:
+    - text: Get Started
+      link: /dango/installation/
+      icon: right-arrow
+    - text: Explore Architecture
+      link: /dango/architecture/
+      icon: open-book
+      variant: minimal
+    - text: View on GitHub
+      link: https://github.com/dango-service/dango
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Connected Sources & Trackers
+
+<div class="provider-grid">
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Plex</span>
+      <span class="provider-card__badge provider-card__badge--source">Source</span>
+    </div>
+    <p class="provider-card__desc">Webhooks, playback threshold polling, ratings, and Plan to Watch imports.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Jellyfin</span>
+      <span class="provider-card__badge provider-card__badge--source">Source</span>
+    </div>
+    <p class="provider-card__desc">Real-time playback progress, scheduled scans, and personal rating sync.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Silo</span>
+      <span class="provider-card__badge provider-card__badge--source">Source</span>
+    </div>
+    <p class="provider-card__desc">Completed play events and watchlist imports directly into your routing rules.</p>
+  </a>
+  <a class="provider-card" href="/kodango/plugin/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Kodango</span>
+      <span class="provider-card__badge provider-card__badge--source">Reading</span>
+    </div>
+    <p class="provider-card__desc">KOReader plugin &amp; CBZ/EPUB CLI with durable offline queues and explicit catalog IDs.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">AniList</span>
+      <span class="provider-card__badge provider-card__badge--tracker">Tracker</span>
+    </div>
+    <p class="provider-card__desc">Anime, manga, and light novels with progress, status, dates, repeats, and privacy rules.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">MyAnimeList</span>
+      <span class="provider-card__badge provider-card__badge--tracker">Tracker</span>
+    </div>
+    <p class="provider-card__desc">Anime &amp; reading sync with live catalog total checks and full Undo snapshots.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Trakt.tv</span>
+      <span class="provider-card__badge provider-card__badge--tracker">Tracker</span>
+    </div>
+    <p class="provider-card__desc">Shows, movies, and anime with anti-duplicate history guards and opt-in Auto-Trakt.</p>
+  </a>
+  <a class="provider-card" href="/dango/sources-and-trackers/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">Simkl</span>
+      <span class="provider-card__badge provider-card__badge--tracker">Tracker</span>
+    </div>
+    <p class="provider-card__desc">Anime, series, movies, watchlists, and reversible episode history sync.</p>
+  </a>
+</div>
+
+## Built for Safe, Predictable Syncing
+
+<CardGrid>
+  <Card title="Confirmed Library, Never Optimistic" icon="approve-check-circle">
+    Local state only advances after at least one tracker confirms the write — no ghost progress on failed scrobbles.
+  </Card>
+  <Card title="Three SQLite WAL Databases" icon="document">
+    Cleanly separates user state (`dango.db`), streaming mapping index (`mappings.db`), and metadata cache (`catalog_cache.db`).
+  </Card>
+  <Card title="AniBridge v3 Overrides Engine" icon="setting">
+    Multi-block episode ranges, `skip`/`ignore` rules, ratios (`|`), and full JSON import/export with strict priority: Personal → Community → Auto Cache.
+  </Card>
+  <Card title="Reversible Outbox & Undo" icon="rocket">
+    Every tracker mutation stores `Before`/`After` snapshots so you can inspect diffs in the Timeline and roll back cleanly.
+  </Card>
+</CardGrid>
+
+## Interface Showcase
+
+<div class="showcase-grid">
+  <a class="showcase-card" href="/dango/sources-and-trackers/">
+    <img src="/images/screenshots/connections.png" alt="Dango Connections" />
+    <div class="showcase-card__body">
+      <strong>Connections &amp; Trackers</strong>
+      <p>Connect Plex, Jellyfin, Silo, AniList, MyAnimeList, Trakt, and Simkl with AES-256-GCM encrypted credentials.</p>
+    </div>
+  </a>
+  <a class="showcase-card" href="/dango/overrides/">
+    <img src="/images/screenshots/overrides-modal-advanced.png" alt="Dango Overrides Hybrid Editor" />
+    <div class="showcase-card__body">
+      <strong>Overrides &amp; AniBridge v3</strong>
+      <p>Hybrid Simple/Advanced editor with multi-block ranges, skip rules, and AniBridge v3 JSON import/export.</p>
+    </div>
+  </a>
+  <a class="showcase-card" href="/dango/settings/">
+    <img src="/images/screenshots/settings-general.png" alt="Dango Organized Settings" />
+    <div class="showcase-card__body">
+      <strong>Organized Settings</strong>
+      <p>Clean separation between General rules, Series &amp; Movies (video-only), and Books (reading-only).</p>
+    </div>
+  </a>
+</div>
+
+## Documentation Map
+
+<CardGrid>
+  <LinkCard
+    title="Step-by-Step Configuration"
+    description="Connect AniList, MAL, Trakt, Simkl, Plex, Jellyfin, Silo, and Kodango with exact Redirect URIs."
+    href="/dango/configuration/"
+  />
+  <LinkCard
+    title="Reverse Proxy & Base Path"
+    description="Run Dango on a subpath with DANGO_BASE_PATH=/dango using Nginx, Caddy, or Traefik."
+    href="/dango/reverse-proxy/"
+  />
+  <LinkCard
+    title="Backups, Live Logs & Updates"
+    description="Safe SQLite WAL backups, real-time SSE logs, Update Checker, and per-user theme/language."
+    href="/dango/operations/"
+  />
+  <LinkCard
+    title="Overrides & AniBridge v3 JSON"
+    description="Write multi-block episode mappings, skip specials, and bulk import community JSON rules."
+    href="/dango/overrides/"
+  />
+  <LinkCard
+    title="Auto-Trakt & Backfill"
+    description="Opt-in Trakt episode correspondence suggestions and previous-episode backfill controls."
+    href="/dango/auto-trakt/"
+  />
+  <LinkCard
+    title="Kodango (Plugin & CLI)"
+    description="Set up the KOReader plugin, tag CBZ/EPUB/sidecar files, and manage exclusion rules."
+    href="/kodango/plugin/"
+  />
+</CardGrid>

@@ -1,0 +1,192 @@
+/* Dango × CrossWatch-inspired dark documentation theme for Astro Starlight */
+:root {
+	--sl-color-accent-low: #3a1924;
+	--sl-color-accent: #f08ca3;
+	--sl-color-accent-high: #ffd4de;
+
+	--sl-color-white: #f7f1f3;
+	--sl-color-gray-1: #dfd3d7;
+	--sl-color-gray-2: #bbaab1;
+	--sl-color-gray-3: #8a757e;
+	--sl-color-gray-4: #544149;
+	--sl-color-gray-5: #2c1e24;
+	--sl-color-gray-6: #181014;
+	--sl-color-black: #0f090c;
+
+	--sl-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--sl-nav-height: 3.75rem;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #fde8ee;
+	--sl-color-accent: #c94769;
+	--sl-color-accent-high: #6b1d32;
+
+	--sl-color-white: #1c1216;
+	--sl-color-gray-1: #2f2127;
+	--sl-color-gray-2: #4b3940;
+	--sl-color-gray-3: #6e5962;
+	--sl-color-gray-4: #a5929a;
+	--sl-color-gray-5: #e6dde1;
+	--sl-color-gray-6: #f5f0f2;
+	--sl-color-gray-7: #fcf9fa;
+	--sl-color-black: #ffffff;
+}
+
+/* Subtle header glass feel */
+header.header {
+	border-bottom: 1px solid var(--sl-color-gray-5);
+	backdrop-filter: blur(12px);
+}
+
+/* Splash hero subtle radial glow */
+[data-has-hero] .hero {
+	padding-block: 3.25rem 2.25rem;
+}
+
+[data-has-hero] .main-pane {
+	background:
+		radial-gradient(ellipse 65% 40% at 50% 0%, rgba(240, 140, 163, 0.14), transparent 70%),
+		var(--sl-color-black);
+}
+
+/* Provider cards grid (CrossWatch-inspired) */
+.provider-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 0.9rem;
+	margin: 1.25rem 0 2rem;
+}
+
+.provider-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	padding: 1rem 1.1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--sl-color-gray-6) 85%, transparent);
+	transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+	text-decoration: none;
+	color: inherit;
+}
+
+.provider-card:hover {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-gray-5);
+	transform: translateY(-2px);
+}
+
+.provider-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.provider-card__name {
+	font-weight: 700;
+	font-size: 0.98rem;
+	color: var(--sl-color-white);
+}
+
+.provider-card__badge {
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	padding: 0.15rem 0.45rem;
+	border-radius: 999px;
+	border: 1px solid var(--sl-color-gray-4);
+	color: var(--sl-color-gray-2);
+}
+
+.provider-card__badge--source {
+	border-color: rgba(110, 231, 183, 0.35);
+	color: #6ee7b7;
+	background: rgba(16, 185, 129, 0.08);
+}
+
+.provider-card__badge--tracker {
+	border-color: rgba(240, 140, 163, 0.4);
+	color: var(--sl-color-accent-high);
+	background: rgba(240, 140, 163, 0.1);
+}
+
+.provider-card__desc {
+	font-size: 0.85rem;
+	line-height: 1.45;
+	color: var(--sl-color-gray-2);
+	margin: 0;
+}
+
+/* Showcase screenshot cards */
+.showcase-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 1rem;
+	margin: 1rem 0 2rem;
+}
+
+.showcase-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--sl-color-gray-6) 85%, transparent);
+	text-decoration: none;
+	color: inherit;
+	transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.showcase-card:hover {
+	border-color: var(--sl-color-accent);
+	transform: translateY(-2px);
+}
+
+.showcase-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top;
+	border-bottom: 1px solid var(--sl-color-gray-5);
+}
+
+.showcase-card__body {
+	padding: 0.9rem 1rem;
+}
+
+.showcase-card__body strong {
+	display: block;
+	color: var(--sl-color-white);
+	margin-bottom: 0.25rem;
+	font-size: 0.95rem;
+}
+
+.showcase-card__body p {
+	margin: 0;
+	font-size: 0.83rem;
+	line-height: 1.45;
+	color: var(--sl-color-gray-2);
+}
+
+/* Framed screenshots inside documentation pages */
+.sl-markdown-content img {
+	border-radius: 0.65rem;
+	border: 1px solid var(--sl-color-gray-5);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Slight polish for sidebar active item */
+nav.sidebar a[aria-current='page'] {
+	font-weight: 600;
+}
+
+/* Table spacing */
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+}
