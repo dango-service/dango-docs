@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
 	site: 'https://dango-service.github.io',
+	base: '/dango-docs',
 	integrations: [
 		starlight({
 			title: 'Dango',

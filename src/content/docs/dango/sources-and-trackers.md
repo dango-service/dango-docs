@@ -11,7 +11,7 @@ title: "Sources & Trackers"
 | **Silo** | Completed plays (API v2) | Poll / Full Scan | Yes (opt-in) | No |
 | **Scrobble API / Kodango** | `POST /api/v1/scrobble` | N/A | N/A | Optional |
 
-![Dango Connections](/images/screenshots/connections.png)
+![Dango Connections](/dango-docs/images/screenshots/connections.png)
 
 ## Supported Trackers
 

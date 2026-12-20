@@ -4,7 +4,7 @@ title: "Overrides & AniBridge v3 JSON"
 
 Dango replaces rigid 1-to-1 episode rows with a **multi-block, multi-tracker override engine** that shares its expression parser directly with `mappings.db` (AniBridge v3).
 
-![Overrides Page](/images/screenshots/overrides.png)
+![Overrides Page](/dango-docs/images/screenshots/overrides.png)
 
 ## Strict Resolution Priority
 
@@ -35,9 +35,9 @@ You can inspect or clear the automatic match cache anytime via the **Auto cache*
 
 ## Import / Export AniBridge v3 JSON
 
-![Overrides Hybrid Simple/Advanced Modal](/images/screenshots/overrides-modal-advanced.png)
+![Overrides Hybrid Simple/Advanced Modal](/dango-docs/images/screenshots/overrides-modal-advanced.png)
 
-![Overrides JSON Import / Export Modal](/images/screenshots/overrides-import-json.png)
+![Overrides JSON Import / Export Modal](/dango-docs/images/screenshots/overrides-import-json.png)
 
 Click **Import / Export JSON** to paste an AniBridge v3 snippet (with optional `"skip"` extensions), upload a `.json` file, run **Validate & Preview**, or export your current rules.
 

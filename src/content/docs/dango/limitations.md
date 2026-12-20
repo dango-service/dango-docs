@@ -26,7 +26,7 @@ Scan idempotency keys include the exact source `watched_at` timestamp. If a serv
 ## Community Mapping (AniBridge v3) Gaps
 
 - **AniDB is kept intentionally** as the hub key in AniBridge v3 (`anidb:ID:R` / `anidb:ID:S`). Removing it would break most community season/special mappings.
-- Some donghua/anime specials are incomplete in upstream AniBridge (for example, *Lord of Mysteries* `S00E01–E17` *Old Neil* shorts have no AniList/MAL entries, and *Chibi Theatre* `anilist:206875` / `mal:62286` is not yet linked to `tvdb_show:464419:s0`). Use [Overrides & AniBridge v3 JSON](/dango/overrides/) with `skip` or custom blocks to handle these cleanly.
+- Some donghua/anime specials are incomplete in upstream AniBridge (for example, *Lord of Mysteries* `S00E01–E17` *Old Neil* shorts have no AniList/MAL entries, and *Chibi Theatre* `anilist:206875` / `mal:62286` is not yet linked to `tvdb_show:464419:s0`). Use [Overrides & AniBridge v3 JSON](/dango-docs/dango/overrides/) with `skip` or custom blocks to handle these cleanly.
 
 ## Adult Privacy Policy
 

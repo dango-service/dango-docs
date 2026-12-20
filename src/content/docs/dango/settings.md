@@ -6,9 +6,9 @@ Settings are cleanly split by media scope so video-only and reading-only toggles
 
 ## 1. Sync Rules & Fields (General — Video & Reading)
 
-![General Settings (Video & Reading)](/images/screenshots/settings-general.png)
+![General Settings (Video & Reading)](/dango-docs/images/screenshots/settings-general.png)
 
-![Category-Specific Settings Quick Links](/images/screenshots/settings-categories.png)
+![Category-Specific Settings Quick Links](/dango-docs/images/screenshots/settings-categories.png)
 
 | Setting | Description |
 | :--- | :--- |
@@ -21,13 +21,13 @@ Settings are cleanly split by media scope so video-only and reading-only toggles
 
 ## 2. Series & Anime Matching (Video Only)
 
-![Series & Movies Settings (Video Only)](/images/screenshots/settings-series.png)
+![Series & Movies Settings (Video Only)](/dango-docs/images/screenshots/settings-series.png)
 
 Contains all TV, movie, and anime options in one place:
 
 - **Scrobble Progress Threshold (default 85%):** Applies to **Plex** and **Jellyfin** playback/scans. Silo and the Scrobble API only emit completed plays.
 - **Auto-Complete on Final Episode:** Marks AniList/MAL entries `Completed` when progress reaches the catalog total and the catalog marks the work finished.
-- **Mark Previous Episodes as Watched (Backfill):** Opt-in for Simkl and Trakt. See [Auto-Trakt & Backfill](/dango/auto-trakt/).
+- **Mark Previous Episodes as Watched (Backfill):** Opt-in for Simkl and Trakt. See [Auto-Trakt & Backfill](/dango-docs/dango/auto-trakt/).
 - **Update Dates on Rewatch (Series / Anime):** Disabled by default so original viewing dates are preserved.
 - **Import Personal Ratings** & **Rating Requires Completed Status:** Imports only your personal Plex/Jellyfin ratings (never community scores).
 - **Synchronize Plan to Watch** + **Import Watchlist Now:** Imports Plex and Silo watchlists to compatible trackers enabled in Sync Routing.
@@ -38,7 +38,7 @@ Contains all TV, movie, and anime options in one place:
 
 ## 3. Reading & Comics (Reading Only)
 
-![Books Settings (Reading Only)](/images/screenshots/settings-books.png)
+![Books Settings (Reading Only)](/dango-docs/images/screenshots/settings-books.png)
 
 Contains all manga, manhwa, manhua, comic, and novel options:
 

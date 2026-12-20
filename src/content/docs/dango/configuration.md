@@ -23,7 +23,7 @@ Examples:
 
 Open **Connections** in Dango to store your OAuth app credentials (encrypted at rest with `AES-256-GCM`).
 
-![Dango Connections](/images/screenshots/connections.png)
+![Dango Connections](/dango-docs/images/screenshots/connections.png)
 
 ### Required Credentials at a Glance
 
@@ -106,7 +106,7 @@ Jellyfin Favorites watchlist sync is intentionally disabled (`SupportsWatchlist:
 1. In Dango, create a personal API token (`dango_tok_...`) with a descriptive name (e.g. `KOReader`).
 2. In **Sync Routing**, enable your reading destinations (AniList / MyAnimeList) for that token name.
 3. In KOReader, open **Tools → Kodango → Server & API token** and paste `<YOUR_DANGO_URL>` and the token.
-4. See [Kodango Plugin](/kodango/plugin/) and [Kodango CLI](/kodango/cli/) for details.
+4. See [Kodango Plugin](/dango-docs/kodango/plugin/) and [Kodango CLI](/dango-docs/kodango/cli/) for details.
 
 ---
 
