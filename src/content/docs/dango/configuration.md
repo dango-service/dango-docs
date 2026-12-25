@@ -103,9 +103,9 @@ Jellyfin Favorites watchlist sync is intentionally disabled (`SupportsWatchlist:
 3. Silo emits completed plays and (when enabled) Plan to Watch items. **Silo does not send personal ratings to Dango.**
 
 ### Kodango (KOReader / CLI)
-1. In Dango, create a personal API token (`dango_tok_...`) with a descriptive name (e.g. `KOReader`).
-2. In **Sync Routing**, enable your reading destinations (AniList / MyAnimeList) for that token name.
-3. In KOReader, open **Tools → Kodango → Server & API token** and paste `<YOUR_DANGO_URL>` and the token.
+1. In Dango, open **Connections → API Access** (or **Profile → API Access Tokens**), optionally enter a device label (e.g. `KOReader`), and click **Pair with PIN** to generate a 6-digit single-use PIN (valid for 5 minutes).
+2. In KOReader, open **Tools → Kodango → Pair with PIN**, enter `<YOUR_DANGO_URL>` and the 6-digit PIN, and tap **Pair**. *(Alternatively, generate a Personal API Token `dango_tok_...` and paste it manually under **Tools → Kodango → Server & API token**.)*
+3. In **Sync Routing**, enable your reading destinations (AniList / MyAnimeList) for that token name.
 4. See [Kodango Plugin](/dango-docs/kodango/plugin/) and [Kodango CLI](/dango-docs/kodango/cli/) for details.
 
 ---

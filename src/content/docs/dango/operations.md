@@ -10,7 +10,7 @@ Dango creates consistent SQLite WAL snapshots using `VACUUM INTO` and wraps them
 
 - **Core backup (`dango.db`):** Users, tokens, encrypted OAuth credentials, sync settings, routing, library entries, outbox, undo snapshots, and overrides.
 - **Full backup (optional checkbox):** Also includes `mappings.db` and `catalog_cache.db`.
-- **Upload & Restore `.zip`:** Validates the manifest, checksums, and SQLite headers before touching disk. Dango always creates an automatic `pre-restore-*.zip` safety snapshot before replacing your databases, then asks you to restart the container/daemon so the restored files open cleanly.
+- **Upload & Restore `.zip`:** Validates the manifest, checksums, and SQLite headers before touching disk. Dango creates an automatic `pre-restore-*.zip` safety snapshot, serializes restores with a lock, pauses outbox processing, closes active SQLite handles (`dango.db` and `catalog_cache.db`), and swaps databases using unique temporary files with rollback on partial failure. Once swapped, non-health HTTP requests return `503 Service Unavailable` (and concurrent restores return `409 Conflict`) until you restart the container/daemon so the restored files open cleanly.
 
 ## Live Logs via SSE (`Logs` tab)
 

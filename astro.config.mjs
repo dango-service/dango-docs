@@ -8,7 +8,7 @@ export default defineConfig({
 		starlight({
 			title: 'Dango',
 			description:
-				'Documentation for Dango (universal media sync daemon) and Kodango (KOReader plugin and CBZ/EPUB metadata CLI).',
+				'Documentation for Dango (universal media sync daemon), Kodango (KOReader plugin and CBZ/EPUB metadata CLI), and mpv-dango (local mpv video scrobbler).',
 			customCss: ['./src/styles/custom.css'],
 			social: [
 				{
@@ -54,6 +54,10 @@ export default defineConfig({
 						{ label: 'CLI (CBZ / EPUB / Sidecar)', slug: 'kodango/cli' },
 						{ label: 'Exclusions & ID Priority', slug: 'kodango/exclusions-and-ids' },
 					],
+				},
+				{
+					label: 'mpv-dango',
+					items: [{ label: 'mpv Video Scrobbler', slug: 'mpv-dango' }],
 				},
 				{
 					label: 'Support',

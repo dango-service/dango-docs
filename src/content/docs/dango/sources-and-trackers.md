@@ -10,6 +10,7 @@ title: "Sources & Trackers"
 | **Jellyfin** | Webhooks & Poll | Poll / Full Scan | **No** (disabled by design) | Yes |
 | **Silo** | Completed plays (API v2) | Poll / Full Scan | Yes (opt-in) | No |
 | **Scrobble API / Kodango** | `POST /api/v1/scrobble` | N/A | N/A | Optional |
+| **mpv-dango** | `POST /api/v1/scrobble` | N/A | N/A | No |
 
 ![Dango Connections](/dango-docs/images/screenshots/connections.png)
 
@@ -24,4 +25,4 @@ title: "Sources & Trackers"
 
 ## Per-API-Token Routing
 
-In **Sync Routing**, each personal API token you create appears by its **name** so you can route different clients independently (for example, a KOReader token routing reading progress to AniList and MAL, while another webhook token targets anime or TV trackers).
+In **Sync Routing**, each personal API token you create appears by its **name** so you can route different clients independently (for example, a KOReader token routing reading progress to AniList and MAL, and an `mpv-dango` token targeting anime, TV, or movie trackers).
