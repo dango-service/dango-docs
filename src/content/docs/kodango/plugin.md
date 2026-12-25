@@ -8,7 +8,8 @@ The Kodango plugin (`dango.koplugin`) tracks manga, comic, and light novel chapt
 
 1. Download the plugin ZIP and copy the complete `dango.koplugin` folder into `koreader/plugins/`.
 2. Restart KOReader.
-3. Open **Tools → Kodango → Server & API token** and enter your Dango base URL and Personal API Token (`dango_tok_...`).
+3. In Dango, open **Connections → API Access** (or **Profile → API Access Tokens**) and click **Pair with PIN** to generate a single-use 6-digit PIN (valid for 5 minutes).
+4. In KOReader, open **Tools → Kodango → Pair with PIN**, enter your Dango base URL and the 6-digit PIN, and tap **Pair**. *(Manual paste of a Personal API Token `dango_tok_...` remains available under **Tools → Kodango → Server & API token**.)*
 
 :::tip[Keep the `dango.koplugin` directory name]
 Upgrading in place preserves `settings/dango.lua`, saved exclusions, and any queued offline progress.

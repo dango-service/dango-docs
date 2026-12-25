@@ -14,6 +14,15 @@ Authorization: Bearer dango_tok_your_token_here
 
 Or via `X-API-Key: dango_tok_your_token_here`.
 
+### Device Pairing via 6-Digit PIN
+
+To avoid typing long API keys on e-readers, Dango supports single-use 6-digit PIN pairing (5-minute TTL, rate limited to 5 claims/minute per IP):
+
+| Method & Path | Auth | Purpose |
+| :--- | :--- | :--- |
+| `POST /api/v1/user/tokens/pin` | Session Auth Only | Generates a single-use 6-digit pairing PIN (`{"name": "KOReader"}`). Returns `pin`, `name`, `expires_at`, and `expires_in` (`300`). |
+| `POST /api/v1/auth/pin/claim` | Public (PIN in body) | Atomically exchanges `{"pin": "123456", "name": "KOReader"}` (spaces/hyphens stripped) for a new `dango_tok_...` token scoped to the PIN owner. Ignores ambient cookies or stale `Authorization` headers. |
+
 :::caution[Token Permissions]
 In production (`DANGO_DEV_MODE=false`), Personal API Tokens **cannot** modify settings, routing, connections, rating policies, or overrides (`403 Forbidden`). They are intended strictly for scrobbling, reading webhooks, and allowed read endpoints.
 :::
@@ -52,11 +61,29 @@ Unified endpoint for video and reading events (also available as legacy aliases 
 }
 ```
 
+### Anime Movie / Standalone OVA Payload Example
+
+To route standalone anime films and OVAs to AniList and MyAnimeList, send `media_type: "anime"` with `video_format: "movie"`, `season: 1`, and `episode: 1`. Optional `occurrence_id` values must be at most **256 UTF-8 bytes** without control characters.
+
+```json
+{
+  "title": "Look Back",
+  "media_type": "anime",
+  "video_format": "movie",
+  "season": 1,
+  "episode": 1,
+  "occurrence_id": "mpv:1766700000:Look Back (2024).mkv",
+  "identifiers": {
+    "anilist_id": 174788
+  }
+}
+```
+
 ### Key Response Codes
 
 | Status | Meaning |
 | :--- | :--- |
-| `202 Accepted` | Queued to eligible trackers (local library updates only after tracker confirmation). |
+| `202 Accepted` | Check the JSON `status` field: `"queued"` (accepted and queued to eligible trackers), `"unchanged"` (idempotent duplicate already accepted/covered — clients should treat this as complete and clear it from their queue), or `"partial"` (at least one tracker failed to enqueue — retry). Local library updates occur only after tracker confirmation. |
 | `400 Bad Request` | Missing title, missing/ambiguous `media_type`, or missing valid catalog identifier. |
 | `403 Forbidden` | Personal API Token tried to access a session-only configuration endpoint. |
 | `409 Conflict` | Requested trackers are not enabled in Sync Routing for this token/media type, or duplicate `occurrence_id` conflict. |

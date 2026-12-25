@@ -1,9 +1,9 @@
 ---
-title: Dango & Kodango
-description: Self-hosted media sync daemon and KOReader companion for video, anime, manga, and novels.
+title: Dango, Kodango & mpv-dango
+description: Self-hosted media sync daemon with KOReader and mpv companions for video, anime, manga, and novels.
 template: splash
 hero:
-  tagline: One self-hosted sync engine for Plex, Jellyfin, Silo, and KOReader — backed by AniList, MyAnimeList, Trakt, and Simkl with confirmed writes and full Undo.
+  tagline: One self-hosted sync engine for Plex, Jellyfin, Silo, mpv, and KOReader — backed by AniList, MyAnimeList, Trakt, and Simkl with confirmed writes and full Undo.
   actions:
     - text: Get Started
       link: /dango-docs/dango/installation/
@@ -50,6 +50,13 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
       <span class="provider-card__badge provider-card__badge--source">Reading</span>
     </div>
     <p class="provider-card__desc">KOReader plugin &amp; CBZ/EPUB CLI with durable offline queues and explicit catalog IDs.</p>
+  </a>
+  <a class="provider-card" href="/dango-docs/mpv-dango/">
+    <div class="provider-card__head">
+      <span class="provider-card__name">mpv-dango</span>
+      <span class="provider-card__badge provider-card__badge--source">Video</span>
+    </div>
+    <p class="provider-card__desc">Local mpv video scrobbler with one-liner installers, sidecars, and multi-instance offline queues.</p>
   </a>
   <a class="provider-card" href="/dango-docs/dango/sources-and-trackers/">
     <div class="provider-card__head">
@@ -156,5 +163,10 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
     title="Kodango (Plugin & CLI)"
     description="Set up the KOReader plugin, tag CBZ/EPUB/sidecar files, and manage exclusion rules."
     href="/dango-docs/kodango/plugin/"
+  />
+  <LinkCard
+    title="mpv-dango (Video Scrobbler)"
+    description="Install via curl or PowerShell, configure dango.json sidecars, and scrobble anime movies/OVAs from mpv."
+    href="/dango-docs/mpv-dango/"
   />
 </CardGrid>
